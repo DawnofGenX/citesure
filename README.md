@@ -2,7 +2,7 @@
 
 <!-- mcp-name: io.github.DawnofGenX/citesure -->
 
-[![CI](https://github.com/DawnofGenX/citesure/actions/workflows/ci.yml/badge.svg)](https://github.com/DawnofGenX/citesure/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/citesure)](https://pypi.org/project/citesure/) ![python](https://img.shields.io/badge/python-3.11%2B-blue) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![CI](https://github.com/DawnofGenX/citesure/actions/workflows/ci.yml/badge.svg)](https://github.com/DawnofGenX/citesure/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/citesure)](https://pypi.org/project/citesure/) ![python](https://img.shields.io/badge/python-3.11%2B-blue) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![CiteSure MCP server](https://glama.ai/mcp/servers/DawnofGenX/citesure/badges/score.svg)](https://glama.ai/mcp/servers/DawnofGenX/citesure)
 
 # citesure
 
