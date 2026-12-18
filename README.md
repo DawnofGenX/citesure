@@ -1,5 +1,7 @@
 <p align="center"><img src="https://raw.githubusercontent.com/DawnofGenX/citesure/main/docs/og-banner.png" alt="citesure" width="100%"/></p>
 
+[![CI](https://github.com/DawnofGenX/citesure/actions/workflows/ci.yml/badge.svg)](https://github.com/DawnofGenX/citesure/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/citesure)](https://pypi.org/project/citesure/) ![python](https://img.shields.io/badge/python-3.11%2B-blue) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 # citesure
 
 An MCP server + CLI + library that verifies whether an LLM's claims are actually
