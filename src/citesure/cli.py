@@ -58,6 +58,8 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
+    sub.add_parser("mcp", help="run the CiteSure MCP stdio server")
+
     v = sub.add_parser(
         "verify", help="verify citations in a markdown or JSON file"
     )
@@ -252,6 +254,9 @@ def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
     if args.command == "verify":
         return _cmd_verify(args)
+    if args.command == "mcp":
+        from .mcp_server import main as mcp_main
+        return mcp_main()
     return 2  # pragma: no cover - argparse enforces the subcommand
 
 

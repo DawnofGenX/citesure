@@ -1,0 +1,45 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.DawnofGenX/citesure",
+  "title": "CiteSure",
+  "description": "MCP citation verifier: check whether an LLM's claims are actually supported by the sources it cites.",
+  "repository": {
+    "url": "https://github.com/DawnofGenX/citesure",
+    "source": "github"
+  },
+  "version": "0.2.3",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "citesure",
+      "version": "0.2.3",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp",
+          "description": "Start the CiteSure stdio MCP server"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "CITECHECK_NLI",
+          "description": "Set to 1/true/yes/on to enable the local NLI entailment tier",
+          "isRequired": false,
+          "format": "string",
+          "default": "0"
+        },
+        {
+          "name": "CITECHECK_NLI_MODEL",
+          "description": "Cross-encoder model id or local path for the NLI tier",
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

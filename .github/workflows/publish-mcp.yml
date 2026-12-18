@@ -1,0 +1,79 @@
+name: Publish to MCP Registry
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish server metadata to the official MCP Registry
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.36
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Wait for the PyPI release with the mcp-name marker
+        timeout-minutes: 10
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request
+          manifest = json.load(open("server.json", encoding="utf-8"))
+          version = manifest["version"]
+          name = manifest["name"]
+          url = f"https://pypi.org/pypi/citesure/{version}/json"
+          deadline = time.time() + 600
+          while True:
+              try:
+                  with urllib.request.urlopen(url, timeout=15) as r:
+                      info = json.load(r)["info"]
+                  desc = info.get("description") or ""
+                  if info.get("version") == version and f"mcp-name: {name}" in desc:
+                      print(f"PyPI citesure {version} is live with mcp-name: {name}")
+                      break
+                  print("PyPI metadata not ready yet; retrying", flush=True)
+              except Exception as exc:
+                  if time.time() > deadline:
+                      raise
+                  print(f"Waiting for PyPI: {exc}", flush=True)
+              if time.time() > deadline:
+                  raise SystemExit("Timed out waiting for PyPI release")
+              time.sleep(15)
+          PY
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Validate server.json
+        run: ./mcp-publisher validate
+
+      - name: Authenticate to MCP Registry
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish server to MCP Registry
+        run: ./mcp-publisher publish

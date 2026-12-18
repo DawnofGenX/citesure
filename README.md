@@ -1,5 +1,7 @@
 <p align="center"><img src="https://raw.githubusercontent.com/DawnofGenX/citesure/main/docs/og-banner.png" alt="citesure" width="100%"/></p>
 
+<!-- mcp-name: io.github.DawnofGenX/citesure -->
+
 [![CI](https://github.com/DawnofGenX/citesure/actions/workflows/ci.yml/badge.svg)](https://github.com/DawnofGenX/citesure/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/citesure)](https://pypi.org/project/citesure/) ![python](https://img.shields.io/badge/python-3.11%2B-blue) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 # citesure
@@ -458,7 +460,8 @@ score, snippet = score_overlap("Python 3.12 was released in 2023.", ["...page te
 ## MCP server
 
 `citesure-mcp` is a stdio MCP server (official `mcp` Python SDK) exposing two
-tools:
+tools (you can also launch it through the main CLI as `citesure mcp`, e.g.
+`uvx citesure mcp`):
 
 * **`verify_citations(citations)`** — the structured JSON form: a list of
   `{"claim": str, "citation": url-or-id}` objects (optional per-item
